@@ -192,8 +192,7 @@ const EnrollmentList = () => {
   const filteredEnrollment = data.pages.flatMap((page) =>
     page.enrollments.filter(
       (enrollment) =>
-        enrollment.centerid
-          .toString()
+        enrollment.EnrollmentNo.toString()
           .toLowerCase()
           .includes(search.toLowerCase()) &&
         (filterStatus === "All" ||
@@ -230,7 +229,7 @@ const EnrollmentList = () => {
         </DropdownMenu>
         <Input
           type="text"
-          placeholder="Filter enrollment by branch id..."
+          placeholder="Filter enrollment by Enrollment Id"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="w-1/3 p-2 border border-gray-400 rounded-lg"

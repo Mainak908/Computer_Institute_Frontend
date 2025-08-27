@@ -122,14 +122,23 @@ export default function Notifications() {
   const savehandler = async () => {
     try {
       setloading("update");
-      const data = await fetcherWc(
+      const res = await fetcherWc(
         `/updateEnquiry/${selectedNotification!.id}`,
         "POST",
         { editedData }
       );
-      toast(data.success ? "success" : "failed");
-      if (data.success)
-        queryClient.invalidateQueries({ queryKey: ["repoData"] });
+
+      toast(res.success ? "success" : "failed");
+      if (res.success) {
+        await queryClient.invalidateQueries({ queryKey: ["repoData"] });
+        const d = queryClient.getQueryData(["repoData"]) as idata;
+
+        const sel_notif = d?.data.find(
+          (d) => d.id === selectedNotification?.id
+        ) as Notification;
+
+        setSelectedNotification(sel_notif);
+      }
 
       setEditable(false);
     } catch (error) {

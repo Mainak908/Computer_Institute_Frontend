@@ -87,7 +87,7 @@ const ExamForm = () => {
 
   if (isLoading || isRefetching) return <Loader />;
   if (isError) return <p>Error loading data</p>;
-
+  console.log(data);
   return (
     <div className="min-w-lg mx-auto mt-10 p-4">
       <div className="flex justify-between items-center px-4 py-2">
