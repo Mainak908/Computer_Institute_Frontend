@@ -1,15 +1,15 @@
 "use client";
+import Modal from "@/components/Modal";
+import OtpModal from "@/components/otp_enter";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { fetcher, fetcherWc } from "@/helper";
 import { useAuthStore } from "@/store";
+import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { ChangeEvent, FormEvent, useState } from "react";
-import { toast } from "react-toastify";
 import { FaArrowLeft } from "react-icons/fa6";
-import Modal from "@/components/Modal";
-import { Input } from "@/components/ui/input";
-import { Loader2 } from "lucide-react";
-import OtpModal from "@/components/otp_enter";
+import { toast } from "react-toastify";
 
 export default function LoginPage() {
   const { utype, login } = useAuthStore();
@@ -34,16 +34,12 @@ export default function LoginPage() {
       const data = await fetcherWc("/loginRoute", "POST", {
         email: fd.email,
         password: fd.password,
+        Role: utype,
       });
 
       if (data.success) {
         if (data.twoFA) {
           setOpen(true);
-          return;
-        }
-
-        if (data.user.role.toLowerCase() !== utype) {
-          toast.error(`you are not authorised`);
           return;
         }
 

@@ -1,30 +1,30 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  InfiniteData,
+  useInfiniteQuery,
   useMutation,
   useQueryClient,
-  useInfiniteQuery,
-  InfiniteData,
 } from "@tanstack/react-query";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-import { fetcherWc } from "@/helper";
-import { Switch } from "@/components/ui/switch";
-import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import { fetcherWc } from "@/helper";
+import { toast } from "react-toastify";
 
+import { EnrollmentDetails } from "@/components/enrollmentdatashow";
+import Loader from "@/components/Loader";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { EnrollmentDetails } from "@/components/enrollmentdatashow";
 import { Enrollmenttype } from "@/lib/typs";
-import Loader from "@/components/Loader";
-import { Loader2, UserPen, X } from "lucide-react";
 import { motion } from "framer-motion";
+import { Loader2, UserPen, X } from "lucide-react";
 
 export interface etype {
   enrollments: Enrollmenttype[];
@@ -216,6 +216,7 @@ const EnrollmentList = () => {
               "Enrollment Verified",
               "Exam Form Verified",
               "Marksheet Verified",
+              "Marksheet Approved",
               "PassOut",
             ].map((option) => (
               <DropdownMenuItem
